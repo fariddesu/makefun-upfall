@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UPFALL ISLES — a gravity-flipping voxel sandbox</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <canvas id="game" aria-label="UPFALL ISLES, a voxel sandbox played in the browser"></canvas>
+
+  <div id="vignette" aria-hidden="true"></div>
+
+  <div id="crosshair" class="hidden" aria-hidden="true">
+    <span class="cross-dot"></span>
+    <span class="cross-ring"></span>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-panel shard-panel">
+      <span class="shard-glyph">◆</span>
+      <span class="hud-caption">SUNSHARDS</span>
+      <strong id="shard-count">0</strong><span class="hud-total">/ 10</span>
+      <span class="hud-rule"></span>
+      <span id="timer" class="timer">00:00</span>
+    </div>
+    <div class="hud-panel gravity-panel" id="gravity-panel">
+      <span class="hud-caption">GRAVITY</span>
+      <b id="gravity-dir">DOWN</b>
+      <span class="hud-rule"></span>
+      <kbd>F</kbd><span class="hud-hint">flip</span>
+    </div>
+    <div id="objective" class="objective">Gather the Sunshards from both isles</div>
+  </div>
+
+  <div id="target-name" class="hidden"></div>
+  <div id="toast" class="hidden"></div>
+  <div id="hotbar" class="hidden"></div>
+
+  <div id="overlay" class="overlay">
+    <div class="overlay-card title-card">
+      <div class="eyebrow">A GRAVITY-FLIPPING VOXEL SANDBOX</div>
+      <h1 class="game-title"><span class="title-up">UPFALL</span><span class="title-isles">ISLES</span></h1>
+      <p class="tagline">Two islands. One sky. <em>Gravity is yours to bend.</em></p>
+
+      <div class="twist-box">
+        <span class="twist-kicker">THE TWIST</span>
+        <p>Press <kbd>F</kbd> to fall <strong>UP</strong>. Roll through the sunset, land on the inverted isle overhead, and mine and build there as if the world were always this way.</p>
+      </div>
+
+      <div class="controls-grid">
+        <div><kbd>W A S D</kbd><span>Move</span></div>
+        <div><kbd>SPACE</kbd><span>Jump</span></div>
+        <div><kbd>MOUSE</kbd><span>Look</span></div>
+        <div><kbd>LMB</kbd><span>Break</span></div>
+        <div><kbd>RMB</kbd><span>Place</span></div>
+        <div><kbd>1 – 6</kbd><span>Blocks</span></div>
+        <div><kbd>F</kbd><span>Flip gravity</span></div>
+        <div><kbd>ESC</kbd><span>Pause</span></div>
+      </div>
+
+      <button id="start-btn" class="button primary" type="button">Click to play</button>
+      <p class="fineprint">Collect all <b>10 Sunshards</b> · Do not drift off the isles · No network needed</p>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="overlay-card small-card">
+      <div class="eyebrow">TAKE A BREATH</div>
+      <h2>Paused</h2>
+      <p class="tagline">The isles will wait.</p>
+      <div class="button-row">
+        <button id="resume-btn" class="button primary" type="button">Back to the isles</button>
+        <button id="restart-btn" class="button ghost" type="button">Restart run</button>
+      </div>
+      <p class="fineprint"><kbd>F</kbd> flips gravity both ways · <kbd>ESC</kbd> pauses</p>
+    </div>
+  </div>
+
+  <div id="result" class="overlay hidden">
+    <div class="overlay-card small-card result-card">
+      <div id="result-eyebrow" class="eyebrow">THE SKY REMEMBERS</div>
+      <h2 id="result-title">Isles alight</h2>
+      <p id="result-copy" class="tagline"></p>
+      <p id="result-stats" class="result-stats"></p>
+      <div class="button-row">
+        <button id="again-btn" class="button primary" type="button">Play again</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
